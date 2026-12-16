@@ -495,8 +495,12 @@ export default function App() {
                     {visibleNotes.map((note) => (
                       <label key={note.id} className={`note-row ${selected.has(note.id) ? "selected" : ""}`}>
                         <input type="checkbox" checked={selected.has(note.id)} onChange={() => toggle(note.id)} />
-                        <div className="note-thumb" style={note.cover ? { backgroundImage: `url(${note.cover})` } : undefined}>
-                          {!note.cover && <span>🖼</span>}
+                        <div className="note-thumb">
+                          {note.cover ? (
+                            <img src={note.cover} alt="" loading="lazy" referrerPolicy="no-referrer" />
+                          ) : (
+                            <span className="thumb-fallback">🖼</span>
+                          )}
                         </div>
                         <div className="note-info">
                           <div className="note-title" title={note.title}>
@@ -682,7 +686,7 @@ export default function App() {
             ) : (
               <div className="preview-gallery">
                 {preview.media.map((url) => (
-                  <img key={url} src={url} alt="" loading="lazy" />
+                  <img key={url} src={url} alt="" loading="lazy" referrerPolicy="no-referrer" />
                 ))}
               </div>
             )}
